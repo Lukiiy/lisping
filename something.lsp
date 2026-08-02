@@ -2,6 +2,12 @@
   "trim and lowercase"
   (string-downcase (string-trim '(#\Space #\Tab #\Newline #\Return) string))) ;; remove certain chars from both ends then lowercase
 
+(defun validateEmail-p (string) ;; predicate
+  (let ((at (position #\@ string)))
+    (and at
+      (> at 0)
+      (position #\. string :start (1+ at)))))
+
 (format t "Enter your email: ")
 (finish-output)
 
