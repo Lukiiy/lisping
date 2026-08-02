@@ -11,5 +11,8 @@
 (format t "Enter your email: ")
 (finish-output)
 
-(let ((answer (read-line)))
-  (format t "Your email is: ~A~%" (emailFormat answer)))
+(let* ((answer (read-line))
+    (email (emailFormat answer)))
+  (if (validateEmail-p email)
+    (format t "Your email is: ~A~%" email)
+    (format t "Invalid email.~%")))
